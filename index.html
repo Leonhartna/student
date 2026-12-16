@@ -396,7 +396,7 @@ body[data-inst="private"]{
 
 <script>
 /* ================= เวอร์ชั่นแอป ================= */
-var APP_VERSION = 'v. 1.039';
+var APP_VERSION = 'v. 1.040';
 
 /* ================= ข้อมูล 3 สถาบัน ================= */
 var INSTITUTES = {
@@ -404,7 +404,7 @@ var INSTITUTES = {
     id: 'yamaha',
     label: 'โรงเรียนดนตรี Yamaha',
     shortLabel: 'Yamaha',
-    logo: './YAMAHA.png',
+    logo: 'https://raw.githubusercontent.com/Leonhartna/student/main/YAMAHA.png',
     hasGrade: true,
     hasSolfege: true
   },
@@ -412,7 +412,7 @@ var INSTITUTES = {
     id: 'kru_aong',
     label: 'สถาบันสอนดนตรีครูอ๋อง',
     shortLabel: 'ครูอ๋อง',
-    logo: 'https://raw.githubusercontent.com/Leonhart-yamaha/student/main/Kruaong-Logo.png',
+    logo: 'https://raw.githubusercontent.com/Leonhartna/student/main/Kruaong-Logo.png',
     hasGrade: false,
     hasSolfege: false
   },
@@ -420,7 +420,7 @@ var INSTITUTES = {
     id: 'private',
     label: 'สอนพิเศษส่วนตัว',
     shortLabel: 'ส่วนตัว',
-    logo: 'https://raw.githubusercontent.com/Leonhart-yamaha/student/main/Leonhart.png',
+    logo: 'https://raw.githubusercontent.com/Leonhartna/student/main/Leonhart.png',
     hasGrade: false,
     hasSolfege: false
   }
@@ -1124,7 +1124,6 @@ function openDatePicker(pickerId){
 function matchesCurrentInstitute(st){
   var rawInst = String((st && (st.institute || st.school || st.inst || st.branch)) || '').trim().toLowerCase();
   if(!rawInst){
-    // หากชีตยังไม่มีคอลัมน์สถาบัน ให้แสดงเฉพาะใน Yamaha เพื่อไม่ให้ข้อมูลปนกัน
     return S.institute === 'yamaha';
   }
   if(S.institute === 'yamaha'){
