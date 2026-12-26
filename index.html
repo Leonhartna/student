@@ -172,9 +172,9 @@ main{width:100%;margin:0;padding:12px 16px}
 /* ฟอร์มบันทึกการเรียน */
 .sheet-board{width:max-content;display:flex;flex-direction:column;gap:6px;position:relative}
 
-.sheet-hdr-row{display:flex;align-items:stretch;gap:6px;margin-bottom:4px}
-.sheet-hdr-spacer{width:112px;flex:0 0 112px}
-.sheet-hdr-spacer.no-grade{width:30px;flex:0 0 30px}
+.sheet-hdr-row{display:flex;align-items:stretch;gap:6px;margin-bottom:4px;position:relative}
+.sheet-hdr-spacer{width:182px;flex:0 0 182px}
+.sheet-hdr-spacer.no-grade{width:100px;flex:0 0 100px}
 .shdr{border:2px solid var(--p);background:var(--hdr-bg);color:#fff;border-radius:10px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;padding:5px 8px;text-align:center}
 .shdr.grade-h{width:76px;flex:0 0 76px}
 .shdr.solfege-h{width:260px;flex:0 0 260px;background:var(--solf-h)}
@@ -193,16 +193,18 @@ main{width:100%;margin:0;padding:12px 16px}
 .grade-display-btn{width:100%;min-height:36px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--p);padding:4px 5px;font-size:13px;font-weight:700;text-align:center;line-height:1.25}
 .grade-hidden-select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:15px}
 
-.sheet-solfege-col{width:260px;flex:0 0 260px;min-height:72px;background:var(--solf-bg);border:2px solid var(--solf-h);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:stretch}
+.sheet-solfege-col{width:260px;flex:0 0 260px;min-height:72px;background:var(--solf-bg);border:2px solid var(--solf-h);border-radius:12px;padding:6px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;position:relative;padding-bottom:14px}
 .sheet-solfege-spacer{width:260px;flex:0 0 260px;min-height:72px}
-.solfege-inner-pair{flex:1;height:100%;display:flex;align-items:stretch;gap:6px}
+.solfege-sub-stack{display:flex;flex-direction:column;gap:6px}
+.solfege-inner-pair{flex:1;display:flex;align-items:stretch;gap:6px;position:relative}
 .solfege-msg-box{flex:0 0 84px;width:84px;min-height:56px;background:var(--solf-h);border:1.5px solid var(--p);border-radius:8px;padding:4px;display:flex;align-items:stretch}
 .solfege-cmt-box{flex:1;min-width:0;min-height:56px;background:#fff;border:1.5px solid var(--pm);border-radius:8px;padding:4px;display:flex;align-items:stretch}
 
-.sheet-parts-stack{flex:1;display:flex;flex-direction:column;gap:8px}
+.sheet-parts-stack{flex:1;display:flex;flex-direction:column;gap:6px}
 .sheet-part-row{display:flex;align-items:stretch;gap:6px}
+.part-divider-line{height:3px;background:var(--p);border-radius:2px;margin:4px 0;opacity:.85}
 
-.topic-col{width:370px;flex:0 0 370px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;position:relative;padding-bottom:8px}
+.topic-col{width:370px;flex:0 0 370px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;position:relative;padding-bottom:10px}
 .topic-sub-stack{display:flex;flex-direction:column;gap:6px}
 .topic-pair{width:100%;display:flex;align-items:stretch;gap:6px;position:relative}
 .msg-box{flex:0 0 98px;width:98px;min-height:72px;background:var(--pm);border:2px solid var(--p);border-radius:10px;padding:5px;display:flex;align-items:stretch}
@@ -231,6 +233,28 @@ main{width:100%;margin:0;padding:12px 16px}
 .sub-add-circle:hover{background:var(--p);color:#fff}
 .sub-add-circle:active{transform:translateX(-50%) scale(.92)}
 
+.solfege-sub-add-circle{
+  position:absolute;
+  left:94px;
+  bottom:-4px;
+  transform:translateX(-50%);
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.5px solid var(--solf-h);
+  background:#fff;
+  color:var(--solf-h);
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  z-index:3;
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+  transition:.12s ease;
+}
+.solfege-sub-add-circle svg{width:12px;height:12px}
+.solfege-sub-add-circle:hover{background:var(--solf-h);color:#fff}
+
 .sub-del-circle{
   position:absolute;
   left:104px;
@@ -256,6 +280,8 @@ main{width:100%;margin:0;padding:12px 16px}
 .sub-del-circle:hover{background:var(--red);color:#fff}
 .sub-del-circle:active{transform:translateX(-50%) scale(.92)}
 
+.solfege-sub-del-circle{left:94px}
+
 .cell-input{width:100%;height:100%;min-height:50px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--text);padding:5px 7px;font-size:13px;font-family:inherit;text-align:left;resize:none;line-height:1.35;white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word}
 .cell-input:focus{outline:2px solid var(--p);border-color:var(--p)}
 .cell-cmt-input{width:100%;height:100%;min-height:50px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--text);padding:5px 7px;font-size:13px;font-family:inherit;resize:none;text-align:left;line-height:1.35;white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word}
@@ -278,7 +304,7 @@ main{width:100%;margin:0;padding:12px 16px}
 .p-ico.close-ico:hover{background:#FADBD8}
 .p-step-tag{font-size:11px;font-weight:700;color:var(--red);background:#FFF3E0;border:1px solid #FFCC80;border-radius:6px;padding:2px 6px;white-space:nowrap}
 
-.part-add-line-wrap{display:flex;align-items:center;gap:0;margin-top:2px;position:relative;height:32px}
+.part-add-line-wrap{display:flex;align-items:center;gap:0;margin-top:4px;position:relative;height:32px}
 .part-guide-line{flex:1;height:3px;background:var(--p);border-radius:2px}
 .add-part-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--p);background:var(--pm);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;margin-left:6px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .add-part-circle svg{width:17px;height:17px}
@@ -339,7 +365,7 @@ input:focus,select:focus{outline:2px solid var(--pm);border-color:var(--pm)}
 .logo-loader-img{width:78px;height:78px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .logo-loader-img img{width:100%;height:100%;object-fit:contain;display:block}
 
-/* Theme สถาบันครูอ๋อง: #e06337, #4d9d56, #000000, #ffffff */
+/* Theme สถาบันครูอ๋อง */
 body[data-inst="kru_aong"]{
   --p:#E06337;
   --pm:#4D9D56;
@@ -354,7 +380,7 @@ body[data-inst="kru_aong"]{
   --solf-bg:#EBF7ED;
 }
 
-/* Theme สอนส่วนตัว: #000000, #ffffff, #005264 */
+/* Theme สอนส่วนตัว */
 body[data-inst="private"]{
   --p:#000000;
   --pm:#005264;
@@ -396,7 +422,7 @@ body[data-inst="private"]{
 
 <script>
 /* ================= เวอร์ชั่นแอป ================= */
-var APP_VERSION = 'v. 1.041';
+var APP_VERSION = 'v. 1.045';
 
 /* ================= ข้อมูล 3 สถาบัน ================= */
 var INSTITUTES = {
@@ -466,7 +492,7 @@ function parseApiResponse(text){
   try {
     json = JSON.parse(text);
   } catch (err) {
-    throw new Error('ผลลัพธ์จาก Apps Script ไม่ใช่ JSON (ตรวจสิทธิ์ Web App เป็น Anyone และ Deploy เวอร์ชันใหม่แล้วหรือยัง)');
+    throw new Error('ผลลัพธ์จาก Apps Script ไม่ใช่ JSON');
   }
   if (!json || !json.ok) {
     throw new Error((json && json.error) || 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
@@ -519,12 +545,19 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){retu
 function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 
 function fmtDate(s){
-  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
-  if(!m) return s||'-';
-  var dayNum = +m[3];
-  var monIdx = +m[2] - 1;
-  var monLabel = TH_MONTHS_SHORT[monIdx] || m[2];
-  return dayNum + ' ' + monLabel;
+  var raw = String(s || '').trim();
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(raw);
+  if(m){
+    var dayNum = +m[3];
+    var monIdx = +m[2] - 1;
+    var monLabel = TH_MONTHS_SHORT[monIdx] || m[2];
+    return dayNum + ' ' + monLabel;
+  }
+  var parsed = new Date(raw);
+  if(!isNaN(parsed.getTime())){
+    return parsed.getDate() + ' ' + TH_MONTHS_SHORT[parsed.getMonth()];
+  }
+  return raw || '-';
 }
 
 function normalizeGradeValue(g){
@@ -567,11 +600,32 @@ function compareLessonAsc(a, b){
   return 0;
 }
 
-function timeLabel(st){ return st.time ? st.time + ' น.' : ''; }
-function scheduleFull(st){ return (st.day||'-') + (st.time ? ' ' + st.time + ' น.' : ''); }
+function formatTimeString(t){
+  var raw = String(t || '').trim();
+  if(!raw) return '';
+  var m = /^(\d{1,2}):(\d{2})/.exec(raw);
+  if(m){
+    return ('0' + (+m[1])).slice(-2) + ':' + m[2];
+  }
+  var d = new Date(raw);
+  if(!isNaN(d.getTime())){
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  return raw;
+}
+
+function timeLabel(st){
+  var ft = formatTimeString(st && st.time);
+  return ft ? ft + ' น.' : '';
+}
+function scheduleFull(st){
+  var ft = formatTimeString(st && st.time);
+  return (st.day||'-') + (ft ? ' ' + ft + ' น.' : '');
+}
 
 function timeToMinutes(t){
-  var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());
+  var ft = formatTimeString(t);
+  var m = /^(\d{1,2}):(\d{2})$/.exec(ft);
   if(!m) return 9999;
   return (+m[1])*60 + (+m[2]);
 }
@@ -624,31 +678,70 @@ function measureTextBoxFit(val, padExtra){
   return w;
 }
 
-function syncPartLineToRepertoire(card){
+/* จัดแนวหัวข้อ Scale / Exercise / Repertoire ให้ตรงกับคอลัมน์ด้านล่างเสมอ */
+function syncHeaderAlignmentToColumns(stack){
+  if(!stack) return;
+  var hdrRow = stack.querySelector('.sheet-hdr-row');
+  var firstCard = stack.querySelector('.opened-record-card');
+  if(!hdrRow || !firstCard) return;
+
+  var hdrRect = hdrRow.getBoundingClientRect();
+  var firstRow = firstCard.querySelector('.sheet-part-row');
+  var bodyCols = firstRow ? firstRow.querySelectorAll('.topic-col') : null;
+  var ths = hdrRow.querySelectorAll('.shdr.topic-h');
+
+  if(bodyCols && bodyCols.length && ths.length === bodyCols.length){
+    var firstColRect = bodyCols[0].getBoundingClientRect();
+    var spacer = hdrRow.querySelector('.sheet-hdr-spacer');
+    if(spacer && hdrRect.width && firstColRect.width){
+      var neededSpacerW = Math.max(0, Math.round(firstColRect.left - hdrRect.left));
+      spacer.style.width = neededSpacerW + 'px';
+      spacer.style.flexBasis = neededSpacerW + 'px';
+    }
+    for(var i = 0; i < ths.length; i++){
+      var colRect = bodyCols[i].getBoundingClientRect();
+      if(colRect.width){
+        var w = Math.round(colRect.width);
+        ths[i].style.width = w + 'px';
+        ths[i].style.flexBasis = w + 'px';
+      }
+    }
+  }
+}
+
+/* เส้นแบ่ง Part และเส้นเพิ่ม Part เริ่มที่คอลัมน์ Scale เสมอ (ไม่โยงถึง Solfège) */
+function syncPartLinesToScale(card){
   if(!card) return;
   var board = card.querySelector('.sheet-board');
-  var lineWrap = card.querySelector('.part-add-line-wrap');
-  var addBtn = lineWrap && lineWrap.querySelector('.add-part-circle');
-  if(!board || !lineWrap) return;
+  if(!board) return;
 
-  var anchorCol = card.querySelector('.sheet-grade-col') || card.querySelector('.sheet-date-col');
   var lastRow = card.querySelector('.sheet-part-row:last-child');
+  var firstCol = lastRow && lastRow.querySelector('.topic-col:first-child');
   var lastCol = lastRow && lastRow.querySelector('.topic-col:last-child');
-  if(!anchorCol || !lastCol) return;
+  if(!firstCol || !lastCol) return;
 
   var boardRect = board.getBoundingClientRect();
-  var anchorRect = anchorCol.getBoundingClientRect();
+  var firstRect = firstCol.getBoundingClientRect();
   var repRect = lastCol.getBoundingClientRect();
-  if(!boardRect.width || !anchorRect.width || !repRect.width) return;
+  if(!boardRect.width || !firstRect.width || !repRect.width) return;
 
-  var leftOffset = Math.max(0, Math.round(anchorRect.left - boardRect.left));
-  var repRightOffset = Math.max(leftOffset + 40, Math.round(repRect.right - boardRect.left));
-  var btnW = addBtn ? addBtn.offsetWidth : 32;
-  var btnGap = addBtn ? 6 : 0;
-  var totalWrapWidth = Math.max(40, repRightOffset - leftOffset + btnGap + btnW);
+  var leftOffset = Math.max(0, Math.round(firstRect.left - boardRect.left));
+  var repWidth = Math.max(40, Math.round(repRect.right - firstRect.left));
 
-  lineWrap.style.marginLeft = leftOffset + 'px';
-  lineWrap.style.width = totalWrapWidth + 'px';
+  var dividers = card.querySelectorAll('.part-divider-line');
+  dividers.forEach(function(div){
+    div.style.marginLeft = leftOffset + 'px';
+    div.style.width = repWidth + 'px';
+  });
+
+  var lineWrap = card.querySelector('.part-add-line-wrap');
+  var addBtn = lineWrap && lineWrap.querySelector('.add-part-circle');
+  if(lineWrap){
+    var btnW = addBtn ? addBtn.offsetWidth : 32;
+    var btnGap = addBtn ? 6 : 0;
+    lineWrap.style.marginLeft = leftOffset + 'px';
+    lineWrap.style.width = (repWidth + btnGap + btnW) + 'px';
+  }
 }
 
 function syncColumnOverflowWidths(){
@@ -714,16 +807,18 @@ function syncColumnOverflowWidths(){
 
     var solfCol = card.querySelector('.sheet-solfege-col');
     if(solfCol){
-      var sMsgCtrl = solfCol.querySelector('[data-solfege="text"]');
-      var sCmtCtrl = solfCol.querySelector('[data-solfege="comment"]');
-      var neededSMsg = sMsgCtrl ? (measureLongestTokenWidth(sMsgCtrl.value) + 24) : 84;
-      var neededSCmt = sCmtCtrl ? (measureLongestTokenWidth(sCmtCtrl.value) + 24) : 170;
+      var sMsgCtrls = solfCol.querySelectorAll('[data-solfege="text"]');
+      var sCmtCtrls = solfCol.querySelectorAll('[data-solfege="comment"]');
       var sMsgBox = solfCol.querySelector('.solfege-msg-box');
       var sCmtBox = solfCol.querySelector('.solfege-cmt-box');
       var curSMsg = sMsgBox ? sMsgBox.offsetWidth : 84;
       var curSCmt = sCmtBox ? sCmtBox.offsetWidth : 170;
-      var sExtra = Math.max(0, (neededSMsg - curSMsg) + (neededSCmt - curSCmt));
-      if(sExtra > maxExtraSolfege) maxExtraSolfege = sExtra;
+      for(var k = 0; k < Math.max(sMsgCtrls.length, sCmtCtrls.length); k++){
+        var neededSMsg = sMsgCtrls[k] ? (measureLongestTokenWidth(sMsgCtrls[k].value) + 24) : 84;
+        var neededSCmt = sCmtCtrls[k] ? (measureLongestTokenWidth(sCmtCtrls[k].value) + 24) : 170;
+        var sExtra = Math.max(0, (neededSMsg - curSMsg) + (neededSCmt - curSCmt));
+        if(sExtra > maxExtraSolfege) maxExtraSolfege = sExtra;
+      }
     }
   });
 
@@ -738,13 +833,6 @@ function syncColumnOverflowWidths(){
   var finalSolfegeW = baseSolfegeW + maxExtraSolfege;
 
   if(hdrRow){
-    var ths = hdrRow.querySelectorAll('.shdr.topic-h');
-    ths.forEach(function(th, idx){
-      if(finalTopicW[idx] !== undefined){
-        th.style.width = finalTopicW[idx] + 'px';
-        th.style.flexBasis = finalTopicW[idx] + 'px';
-      }
-    });
     var sh = hdrRow.querySelector('.shdr.solfege-h');
     if(sh && hasSolfCol){
       sh.style.width = finalSolfegeW + 'px';
@@ -758,13 +846,22 @@ function syncColumnOverflowWidths(){
     if(solfCol){
       solfCol.style.width = finalSolfegeW + 'px';
       solfCol.style.flexBasis = finalSolfegeW + 'px';
-      var sMsgBox = solfCol.querySelector('.solfege-msg-box');
-      var sMsgCtrl = solfCol.querySelector('[data-solfege="text"]');
-      if(sMsgBox && sMsgCtrl){
-        var neededSMsgW = Math.max(84, measureTextBoxFit(sMsgCtrl.value, 24));
-        sMsgBox.style.width = neededSMsgW + 'px';
-        sMsgBox.style.flexBasis = neededSMsgW + 'px';
-      }
+      var sMsgBoxes = solfCol.querySelectorAll('.solfege-msg-box');
+      var sMsgCtrls = solfCol.querySelectorAll('[data-solfege="text"]');
+      var maxFitSMsg = 84;
+      sMsgCtrls.forEach(function(ctrl){
+        var wFit = measureTextBoxFit(ctrl.value, 24);
+        if(wFit > maxFitSMsg) maxFitSMsg = wFit;
+      });
+      sMsgBoxes.forEach(function(mb){
+        mb.style.width = maxFitSMsg + 'px';
+        mb.style.flexBasis = maxFitSMsg + 'px';
+      });
+      var sAddBtn = solfCol.querySelector('.solfege-sub-add-circle');
+      if(sAddBtn) sAddBtn.style.left = (maxFitSMsg + 3) + 'px';
+      solfCol.querySelectorAll('.solfege-sub-del-circle').forEach(function(db){
+        db.style.left = (maxFitSMsg + 3) + 'px';
+      });
     }
     if(solfSpc){
       solfSpc.style.width = finalSolfegeW + 'px';
@@ -802,8 +899,10 @@ function syncColumnOverflowWidths(){
       });
     });
 
-    syncPartLineToRepertoire(card);
+    syncPartLinesToScale(card);
   });
+
+  syncHeaderAlignmentToColumns(stack);
 }
 
 function syncAllCommentCenters(){
@@ -817,7 +916,7 @@ function syncAllCommentCenters(){
 /* ================= ตัวช่วย UI ================= */
 function toast(msg,isErr){
   var t=document.createElement('div'); t.className='toast'+(isErr?' err':''); t.textContent=msg; document.body.appendChild(t);
-  setTimeout(function(){ t.remove(); }, 2600);
+  setTimeout(function(){ t.remove(); }, 2800);
 }
 function busy(on, customLabel){
   var el=document.getElementById('loading');
@@ -881,24 +980,33 @@ function hasAnyTextInPart(p){
     return ((p && p[key]) || []).some(hasSubEntryText);
   });
 }
+function normalizeSolfegeEntries(rec){
+  if(Array.isArray(rec.solfegeEntries) && rec.solfegeEntries.length){
+    return rec.solfegeEntries.map(cloneSubEntry);
+  }
+  if(rec.solfege && (rec.solfege.text || rec.solfege.comment)){
+    return [cloneSubEntry(rec.solfege)];
+  }
+  return [blankSubEntry()];
+}
 function createNewRecordForm(){
   return {
     id: '',
     date: today(),
     grade: '',
     solfege: { text:'', comment:'' },
+    solfegeEntries: [blankSubEntry()],
     parts: [blankPartItem()]
   };
 }
 function cloneRecordForm(rec){
+  var sEntries = normalizeSolfegeEntries(rec);
   return {
     id: rec.id || '',
     date: rec.date,
     grade: normalizeGradeValue(rec.grade),
-    solfege: {
-      text: (rec.solfege && rec.solfege.text) || '',
-      comment: (rec.solfege && rec.solfege.comment) || ''
-    },
+    solfege: cloneSubEntry(sEntries[0]),
+    solfegeEntries: sEntries,
     parts: (rec.parts || [blankPartItem()]).map(clonePartItem)
   };
 }
@@ -906,18 +1014,21 @@ function cloneRecordForm(rec){
 function formToSheetItems(rec){
   var rows = [];
   var gradeNorm = normalizeGradeValue(rec.grade);
-  if(isSolfegeGrade(gradeNorm) && rec.solfege){
-    var sText = String(rec.solfege.text || '').trim();
-    var sCmt = String(rec.solfege.comment || '').trim();
-    if(sText !== '' || sCmt !== ''){
-      rows.push({
-        part: 'Part 1',
-        topic: 'Solfège',
-        sub: sText,
-        comment: sCmt,
-        hw: false
-      });
-    }
+  if(isSolfegeGrade(gradeNorm)){
+    var sEntries = normalizeSolfegeEntries(rec);
+    sEntries.forEach(function(sec){
+      var sText = String((sec && sec.text) || '').trim();
+      var sCmt = String((sec && sec.comment) || '').trim();
+      if(sText !== '' || sCmt !== ''){
+        rows.push({
+          part: 'Part 1',
+          topic: 'Solfège',
+          sub: sText,
+          comment: sCmt,
+          hw: false
+        });
+      }
+    });
   }
   (rec.parts || []).forEach(function(part, idx){
     var partLabel = 'Part ' + (idx + 1);
@@ -943,12 +1054,12 @@ function formToSheetItems(rec){
 
 function lessonDataToForm(lessonObj){
   var partMap = {}, partOrder = [];
-  var solfegeData = { text:'', comment:'' };
+  var solfegeEntries = [];
   (lessonObj.items || []).forEach(function(it){
     var topicLower = String(it.topic || '').trim().toLowerCase();
     if(topicLower === 'solfege' || topicLower === 'solfège'){
-      if(!solfegeData.text && it.sub) solfegeData.text = String(it.sub || '');
-      if(!solfegeData.comment && it.comment) solfegeData.comment = String(it.comment || '');
+      var sObj = { text: String(it.sub || ''), comment: String(it.comment || '') };
+      if(hasSubEntryText(sObj)) solfegeEntries.push(sObj);
       return;
     }
     var pKey = String(it.part || 'Part 1');
@@ -966,12 +1077,14 @@ function lessonDataToForm(lessonObj){
       }
     }
   });
+  if(!solfegeEntries.length) solfegeEntries = [blankSubEntry()];
   var parts = partOrder.length ? partOrder.map(function(k){ return partMap[k]; }) : [blankPartItem()];
   return {
     id: String(lessonObj.id || ''),
     date: String(lessonObj.date || today()),
     grade: normalizeGradeValue(lessonObj.grade || ''),
-    solfege: solfegeData,
+    solfege: cloneSubEntry(solfegeEntries[0]),
+    solfegeEntries: solfegeEntries,
     parts: parts
   };
 }
@@ -1001,7 +1114,7 @@ function deleteSavedRecord(recKey){
     confirmBox('ยืนยันอีกครั้ง: ต้องการลบข้อมูลการเรียนวันที่ "' + labelDate + '" ใช่หรือไม่', 'ยืนยันลบ', true, 'ยกเลิก', true).then(function(step2){
       if(!step2) return;
       busy(true);
-      var delPromise = src.id ? api('deleteLesson', src.id) : Promise.resolve();
+      var delPromise = src.id ? api('deleteLesson', src.id, S.institute || '') : Promise.resolve();
       delPromise.then(function(){
         S.savedRecords = S.savedRecords.filter(function(item, idx){
           return getRecordKey(item, idx) !== String(recKey);
@@ -1022,12 +1135,14 @@ function deleteSavedRecord(recKey){
 
 function saveRecordForm(recObj, isNewSlot){
   if(!recObj || !S.student) return;
+  var currentInst = canonicalInstituteId(S.student.institute) || S.institute || 'yamaha';
   var payload = {
     id: recObj.id || undefined,
     studentId: S.student.id,
-    institute: S.institute,
+    institute: currentInst,
+    school: currentInst,
     date: recObj.date,
-    grade: normalizeGradeValue(recObj.grade),
+    grade: getInstConfig().hasGrade ? normalizeGradeValue(recObj.grade) : '',
     items: formToSheetItems(recObj)
   };
   busy(true);
@@ -1121,21 +1236,21 @@ function openDatePicker(pickerId){
 }
 
 /* ================= กรองนักเรียนตามสถาบัน ================= */
+function canonicalInstituteId(raw){
+  var v = String(raw || '').trim().toLowerCase();
+  if(!v) return '';
+  if(v === 'yamaha' || v === 'โรงเรียนดนตรี yamaha' || v === 'yamaha music school') return 'yamaha';
+  if(v === 'kru_aong' || v === 'kru-aong' || v === 'kruaong' || v === 'ครูอ๋อง' || v === 'สถาบันสอนดนตรีครูอ๋อง') return 'kru_aong';
+  if(v === 'private' || v === 'ส่วนตัว' || v === 'สอนพิเศษส่วนตัว' || v === 'leonhart') return 'private';
+  return v;
+}
+
 function matchesCurrentInstitute(st){
-  var rawInst = String((st && (st.institute || st.school || st.inst || st.branch)) || '').trim().toLowerCase();
-  if(!rawInst){
-    return S.institute === 'yamaha';
-  }
-  if(S.institute === 'yamaha'){
-    return rawInst === 'yamaha' || rawInst === 'โรงเรียนดนตรี yamaha';
-  }
-  if(S.institute === 'kru_aong'){
-    return rawInst === 'kru_aong' || rawInst === 'ครูอ๋อง' || rawInst === 'สถาบันสอนดนตรีครูอ๋อง';
-  }
-  if(S.institute === 'private'){
-    return rawInst === 'private' || rawInst === 'ส่วนตัว' || rawInst === 'สอนพิเศษส่วนตัว';
-  }
-  return true;
+  var targetInst = S.institute || 'yamaha';
+  var rawInst = st && (st.institute || st.school || st.inst || st.branch);
+  var instId = canonicalInstituteId(rawInst);
+  if(!instId) return true;
+  return instId === targetInst;
 }
 
 function filterStudentsForInstitute(){
@@ -1145,10 +1260,23 @@ function filterStudentsForInstitute(){
 }
 
 function loadStudents(){
-  return api('getStudents').then(function(r){
+  var instArg = S.institute || '';
+  return api('getStudents', instArg).then(function(r){
+    var rawActive = (r && r.active) || [];
+    var rawArchived = (r && r.archived) || [];
     S.allStudentsRaw = {
-      active: (r && r.active) || [],
-      archived: (r && r.archived) || []
+      active: rawActive.map(function(item){
+        return Object.assign({}, item, {
+          time: formatTimeString(item.time),
+          institute: canonicalInstituteId(item.institute || item.school || item.inst || item.branch) || (S.institute || '')
+        });
+      }),
+      archived: rawArchived.map(function(item){
+        return Object.assign({}, item, {
+          time: formatTimeString(item.time),
+          institute: canonicalInstituteId(item.institute || item.school || item.inst || item.branch) || (S.institute || '')
+        });
+      })
     };
     filterStudentsForInstitute();
   }).catch(function(e){
@@ -1161,6 +1289,8 @@ function selectInstituteWithFly(instId, sourceEl){
   S.institute = instId;
   S.tab = 'active';
   S.activeDay = { active:'', archived:'' };
+  S.students = { active:[], archived:[] };
+  S.allStudentsRaw = { active:[], archived:[] };
 
   var rect = sourceEl && sourceEl.querySelector('.inst-logo-wrap')
     ? sourceEl.querySelector('.inst-logo-wrap').getBoundingClientRect()
@@ -1217,7 +1347,8 @@ function backToInstituteLanding(){
 }
 
 function loadStudentLessons(studentId){
-  return api('getLessons', studentId).then(function(list){
+  var instArg = S.institute || '';
+  return api('getLessons', studentId, instArg).then(function(list){
     var summaries = (list || []).map(function(l){
       return { id: String(l.id), date: String(l.date), grade: normalizeGradeValue(l.grade) };
     }).sort(compareLessonAsc);
@@ -1228,7 +1359,7 @@ function loadStudentLessons(studentId){
     }
 
     return Promise.all(summaries.map(function(item){
-      return api('getLesson', item.id).then(function(fullLesson){
+      return api('getLesson', item.id, instArg).then(function(fullLesson){
         return lessonDataToForm(fullLesson);
       }).catch(function(){
         return {
@@ -1236,6 +1367,7 @@ function loadStudentLessons(studentId){
           date: item.date,
           grade: item.grade,
           solfege: { text:'', comment:'' },
+          solfegeEntries: [blankSubEntry()],
           parts: [blankPartItem()]
         };
       });
@@ -1380,7 +1512,7 @@ function renderEditableRecordCard(rec, opts){
   var canCopyPart = rec.parts.length >= 2;
   var gradeNorm = normalizeGradeValue(rec.grade);
   var hasSolfege = isSolfegeGrade(gradeNorm);
-  var solf = rec.solfege || { text:'', comment:'' };
+  var solfEntries = normalizeSolfegeEntries(rec);
 
   var html = '<div class="opened-record-card" data-record-card="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'"><div class="sheet-board"><div class="sheet-body-row">';
 
@@ -1402,11 +1534,18 @@ function renderEditableRecordCard(rec, opts){
   }
 
   if(hasSolfege){
-    html += '<div class="sheet-solfege-col">'+
-      '<div class="solfege-inner-pair">'+
-        '<div class="solfege-msg-box"><textarea rows="2" class="cell-input" placeholder="ข้อความ" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-solfege="text">'+esc(solf.text)+'</textarea></div>'+
-        '<div class="solfege-cmt-box"><textarea rows="2" class="cell-cmt-input" placeholder="คอมเม้นท์" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-solfege="comment">'+esc(solf.comment)+'</textarea></div>'+
-      '</div>'+
+    html += '<div class="sheet-solfege-col"><div class="solfege-sub-stack">';
+    solfEntries.forEach(function(sec, sIdx){
+      html += '<div class="solfege-inner-pair">'+
+        (sIdx >= 1
+          ? '<button type="button" class="sub-del-circle solfege-sub-del-circle" data-act="del-solfege-entry" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-s="'+sIdx+'" title="ลบหัวข้อย่อย Solfège" aria-label="ลบหัวข้อย่อย Solfège">−</button>'
+          : '')+
+        '<div class="solfege-msg-box"><textarea rows="2" class="cell-input" placeholder="ข้อความ" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-s="'+sIdx+'" data-solfege="text">'+esc(sec.text)+'</textarea></div>'+
+        '<div class="solfege-cmt-box"><textarea rows="2" class="cell-cmt-input" placeholder="คอมเม้นท์" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-s="'+sIdx+'" data-solfege="comment">'+esc(sec.comment)+'</textarea></div>'+
+      '</div>';
+    });
+    html += '</div>'+
+      '<button type="button" class="solfege-sub-add-circle" data-act="add-solfege-entry" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" title="เพิ่มรายการย่อยใน Solfège" aria-label="เพิ่มรายการย่อยใน Solfège">'+IC.plus+'</button>'+
     '</div>';
   } else if(panelHasSolfege){
     html += '<div class="sheet-solfege-spacer" aria-hidden="true"></div>';
@@ -1417,17 +1556,20 @@ function renderEditableRecordCard(rec, opts){
     var isSecondOrLater = pIdx >= 1;
     var showNextStepIsPart = isSecondOrLater && !hasAnyTextInPart(part) && part.textCleared;
 
+    if(pIdx > 0){
+      html += '<div class="part-divider-line" aria-hidden="true"></div>';
+    }
+
     html += '<div class="sheet-part-row">';
     TOPICS.forEach(function(t){
       var key = t[0];
       var topicLabel = t[1];
       var entries = Array.isArray(part[key]) && part[key].length ? part[key] : [blankSubEntry()];
-      var allowSubPlus = (key === 'exercise' || key === 'repertoire');
 
       html += '<div class="topic-col" data-topic="'+key+'"><div class="topic-sub-stack">';
       entries.forEach(function(sec, sIdx){
         html += '<div class="topic-pair">'+
-          (allowSubPlus && sIdx >= 1
+          (sIdx >= 1
             ? '<button type="button" class="sub-del-circle" data-act="del-sub-entry" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-p="'+pIdx+'" data-t="'+key+'" data-s="'+sIdx+'" title="ลบหัวข้อย่อยนี้" aria-label="ลบหัวข้อย่อยนี้">−</button>'
             : '')+
           '<div class="msg-box"><textarea rows="2" class="cell-input" placeholder="ข้อความ" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-p="'+pIdx+'" data-t="'+key+'" data-s="'+sIdx+'" data-f="text">'+esc(sec.text)+'</textarea></div>'+
@@ -1436,9 +1578,7 @@ function renderEditableRecordCard(rec, opts){
       });
       html += '</div>';
 
-      if(allowSubPlus){
-        html += '<button type="button" class="sub-add-circle" data-act="add-sub-entry" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-p="'+pIdx+'" data-t="'+key+'" title="เพิ่มรายการย่อยใน '+esc(topicLabel)+'" aria-label="เพิ่มรายการย่อยใน '+esc(topicLabel)+'">'+IC.plus+'</button>';
-      }
+      html += '<button type="button" class="sub-add-circle" data-act="add-sub-entry" data-scope="'+(isNew?'new':'saved')+'" data-key="'+esc(recKey)+'" data-p="'+pIdx+'" data-t="'+key+'" title="เพิ่มรายการย่อยใน '+esc(topicLabel)+'" aria-label="เพิ่มรายการย่อยใน '+esc(topicLabel)+'">'+IC.plus+'</button>';
       html += '</div>';
     });
 
@@ -1477,9 +1617,7 @@ function renderReadOnlyRecordCard(rec, recKey, panelHasSolfege){
   var hasGrade = getInstConfig().hasGrade;
   var gradeNorm = normalizeGradeValue(rec.grade);
   var hasSolfege = isSolfegeGrade(gradeNorm);
-  var solf = rec.solfege || { text:'', comment:'' };
-  var sTxt = String(solf.text || '');
-  var sCmt = String(solf.comment || '');
+  var solfEntries = normalizeSolfegeEntries(rec);
 
   var html = '<div class="opened-record-card"><div class="sheet-board"><div class="sheet-body-row">';
 
@@ -1494,18 +1632,25 @@ function renderReadOnlyRecordCard(rec, recKey, panelHasSolfege){
   }
 
   if(hasSolfege){
-    html += '<div class="sheet-solfege-col">'+
-      '<div class="solfege-inner-pair">'+
+    html += '<div class="sheet-solfege-col"><div class="solfege-sub-stack">';
+    solfEntries.forEach(function(sec){
+      var sTxt = String((sec && sec.text) || '');
+      var sCmt = String((sec && sec.comment) || '');
+      html += '<div class="solfege-inner-pair">'+
         '<div class="solfege-msg-box"><div class="view-box'+(sTxt.trim()?'':' empty-txt')+'">'+(sTxt.trim()?esc(sTxt):'-')+'</div></div>'+
         '<div class="solfege-cmt-box"><div class="view-box'+(sCmt.trim()?'':' empty-txt')+'">'+(sCmt.trim()?esc(sCmt):'-')+'</div></div>'+
-      '</div>'+
-    '</div>';
+      '</div>';
+    });
+    html += '</div></div>';
   } else if(panelHasSolfege){
     html += '<div class="sheet-solfege-spacer" aria-hidden="true"></div>';
   }
 
   html += '<div class="sheet-parts-stack">';
   rec.parts.forEach(function(part, pIdx){
+    if(pIdx > 0){
+      html += '<div class="part-divider-line" aria-hidden="true"></div>';
+    }
     html += '<div class="sheet-part-row">';
     TOPICS.forEach(function(t){
       var key = t[0];
@@ -1611,14 +1756,16 @@ function renderStudent(){
 function openStudent(id){
   var st=S.students.active.concat(S.students.archived).filter(function(x){return x.id===id;})[0];
   if(!st) return;
-  S.student=st;
+  S.student=Object.assign({}, st, {
+    institute: canonicalInstituteId(st.institute) || S.institute
+  });
   S.view='student';
   S.newRecordForm=null;
   S.savedRecords=[];
   S.openedKeys=[];
   S.editingKeys={};
   busy(true);
-  loadStudentLessons(st.id).then(function(){
+  loadStudentLessons(S.student.id).then(function(){
     busy(false);
     render();
   });
@@ -1641,7 +1788,7 @@ function handleDeleteStudent(st){
     confirmBox('ต้องการลบข้อมูล "' + st.name + '" ใช่หรือไม่', 'ยืนยัน', true, 'ยกเลิก', true).then(function(step2){
       if(!step2) return;
       busy(true);
-      api('deleteStudent', st.id).then(function(){
+      api('deleteStudent', st.id, S.institute || '').then(function(){
         toast('ลบข้อมูลของ ' + st.name + ' เรียบร้อยแล้ว');
         return loadStudents();
       }).then(function(){
@@ -1656,8 +1803,10 @@ function handleDeleteStudent(st){
 }
 
 function studentForm(st){
-  var isNew=!st, s=st||{id:'',name:'',day:'เสาร์',time:'09:00',institute:S.institute};
-  var tm=/^(\d{1,2}):(\d{2})$/.exec(s.time||'')||['','09','00'];
+  var activeInst = S.institute || 'yamaha';
+  var isNew=!st, s=st||{id:'',name:'',day:'เสาร์',time:'09:00',institute:activeInst};
+  var ft = formatTimeString(s.time) || '09:00';
+  var tm=/^(\d{1,2}):(\d{2})$/.exec(ft)||['','09','00'];
   var rawH = +tm[1];
   if(rawH < 9) rawH = 9;
   if(rawH > 19) rawH = 19;
@@ -1674,12 +1823,14 @@ function studentForm(st){
     var a=e.target.closest('[data-act]'); if(!a) return;
     if(a.dataset.act==='close-modal'){ $layer.onclick=null; closeModal(); }
     if(a.dataset.act==='save-student'){
+      var targetInst = canonicalInstituteId(s.institute) || activeInst;
       var payload={
         id:s.id,
         name:document.getElementById('f-name').value,
         day:document.getElementById('f-day').value,
         time:document.getElementById('f-h').value+':'+document.getElementById('f-m').value,
-        institute:s.institute || S.institute
+        institute:targetInst,
+        school:targetInst
       };
       if(!payload.name.trim()){ toast('กรุณาใส่ชื่อนักเรียน',true); return; }
       a.classList.remove('dirty'); a.classList.add('saving');
@@ -1726,8 +1877,12 @@ document.addEventListener('input',function(e){
     return;
   }
   if(el.dataset.solfege){
-    if(!rec.solfege) rec.solfege = { text:'', comment:'' };
-    rec.solfege[el.dataset.solfege] = el.value;
+    var entries = normalizeSolfegeEntries(rec);
+    var sIdx = +(el.dataset.s || 0);
+    if(!entries[sIdx]) entries[sIdx] = blankSubEntry();
+    entries[sIdx][el.dataset.solfege] = el.value;
+    rec.solfegeEntries = entries;
+    rec.solfege = cloneSubEntry(entries[0]);
     return;
   }
   if(el.dataset.p !== undefined && el.dataset.t && el.dataset.f){
@@ -1819,7 +1974,7 @@ document.addEventListener('click',function(e){
       var toArch=S.tab==='active', who=S.students.active.concat(S.students.archived).filter(function(x){return x.id===d.id;})[0];
       confirmBox((toArch?'ย้าย "':'ย้ายกลับหน้าหลัก "')+who.name+(toArch?'" ไปข้อมูลเก่า?':'"?'),'ยืนยัน',false,'ยกเลิก',true).then(function(ok){
         if(!ok) return; busy(true);
-        api('moveStudent',d.id,toArch).then(function(){ return loadStudents(); }).then(function(){ busy(false); render(); }).catch(function(er){ toast('ย้ายไม่สำเร็จ: '+er.message,true); busy(false); });
+        api('moveStudent',d.id,toArch,S.institute||'').then(function(){ return loadStudents(); }).then(function(){ busy(false); render(); }).catch(function(er){ toast('ย้ายไม่สำเร็จ: '+er.message,true); busy(false); });
       }); break;
     case 'open-student': openStudent(d.id); break;
     case 'back-home': goHome(); break;
@@ -1838,12 +1993,33 @@ document.addEventListener('click',function(e){
     case 'copy-saved-record': copySavedRecordToNewSlot(d.key); break;
     case 'delete-saved-record': deleteSavedRecord(d.key); break;
     case 'close-saved-record': closeSavedRecord(d.key); break;
+    case 'add-solfege-entry':
+      var sRecAdd = resolveTargetRecord(d.scope, d.key);
+      if(!sRecAdd) return;
+      var sArrAdd = normalizeSolfegeEntries(sRecAdd);
+      sArrAdd.push(blankSubEntry());
+      sRecAdd.solfegeEntries = sArrAdd;
+      sRecAdd.solfege = cloneSubEntry(sArrAdd[0]);
+      render();
+      break;
+    case 'del-solfege-entry':
+      var sRecDel = resolveTargetRecord(d.scope, d.key);
+      if(!sRecDel) return;
+      var sArrDel = normalizeSolfegeEntries(sRecDel);
+      var sIdxDel = +d.s;
+      if(sIdxDel >= 1 && sIdxDel < sArrDel.length){
+        sArrDel.splice(sIdxDel, 1);
+        sRecDel.solfegeEntries = sArrDel;
+        sRecDel.solfege = cloneSubEntry(sArrDel[0]);
+        render();
+      }
+      break;
     case 'add-sub-entry':
       var subRec = resolveTargetRecord(d.scope, d.key);
       if(!subRec) return;
       var subPart = subRec.parts[+d.p];
       var subTopicKey = d.t;
-      if(!subPart || (subTopicKey !== 'exercise' && subTopicKey !== 'repertoire')) return;
+      if(!subPart || (subTopicKey !== 'scale' && subTopicKey !== 'exercise' && subTopicKey !== 'repertoire')) return;
       if(!Array.isArray(subPart[subTopicKey])) subPart[subTopicKey] = [blankSubEntry()];
       subPart[subTopicKey].push(blankSubEntry());
       subPart.textCleared = false;
